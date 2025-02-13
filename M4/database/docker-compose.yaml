@@ -1,0 +1,35 @@
+version: '3.7'
+
+services:
+  pgdatabase:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=fintech
+    volumes:
+      - "fintech_postgres_data:/var/lib/postgresql/data:rw"
+    ports:
+      - "5432:5432"
+    networks:
+      - airflow
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"  # pgAdmin will be accessible on port 5050
+    networks:
+      - airflow
+    depends_on:
+      - pgdatabase  # Ensure pgAdmin starts after PostgreSQL
+
+volumes:
+  fintech_postgres_data:
+
+networks:
+  airflow:
+    external:
+      name: airflow_default

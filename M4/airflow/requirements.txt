@@ -1,0 +1,11 @@
+apache-airflow
+scikit-learn
+dash
+pandas
+numpy
+scipy
+requests
+beautifulsoup4
+SQLAlchemy
+psycopg2-binary
+plotly
